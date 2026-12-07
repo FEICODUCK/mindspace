@@ -2,9 +2,9 @@
 /* Halaman masuk (mahasiswa, konselor, admin). Variabel: $title, $role, $errors, $username, $action, $links */
 $flash = flash();
 $subtitle = [
-    'mahasiswa' => 'Masuk untuk mengakses asesmen dan jadwal konseling.',
-    'konselor'  => 'Masuk untuk mengelola jadwal dan sesi konseling.',
-    'admin'     => 'Masuk untuk mengelola data MindSpace.',
+    'mahasiswa' => 'Login untuk mengakses asesmen dan jadwal konseling.',
+    'konselor'  => 'Login untuk mengelola jadwal dan sesi konseling.',
+    'admin'     => 'Login untuk mengelola data MindSpace.',
 ][$role] ?? '';
 ?>
 <!DOCTYPE html>
@@ -48,7 +48,7 @@ $subtitle = [
             <form method="POST" action="<?= e($action) ?>" class="space-y-5">
                 <?= csrf_field() ?>
                 <div>
-                    <label for="username" class="block mb-1.5 text-sm font-medium">Username</label>
+                    <label for="username" class="block mb-1.5 text-sm font-medium">Username</label> 
                     <input id="username" name="username" type="text" value="<?= e($username) ?>" required autofocus autocomplete="username"
                            class="w-full rounded-lg border border-[#d3d8cc] bg-white px-4 py-3 text-sm outline-none transition focus:border-hp-green focus:ring-2 focus:ring-hp-green/30">
                 </div>
@@ -66,7 +66,7 @@ $subtitle = [
                 <?php foreach ($links as $label => $href): ?>
                     <p><a href="<?= e($href) ?>" class="font-medium text-hp-green underline underline-offset-2 hover:text-hp-dark"><?= e($label) ?></a></p>
                 <?php endforeach; ?>
-                <p><a href="index.php" class="text-hp-muted hover:text-hp-green">&larr; Kembali ke beranda</a></p>
+                <p><a href="index.php" class="text-hp-muted hover:text-hp-green">Kembali ke beranda</a></p>
             </div>
         </div>
     </main>

@@ -4,7 +4,7 @@ class KonselorAuthController extends LoginController
 {
     protected string $role = 'konselor';
     protected string $page = 'auth_konselor';
-    protected string $heading = 'Masuk Konselor';
+    protected string $heading = 'Login Sebagai Konselor';
 
     public function __construct()
     {

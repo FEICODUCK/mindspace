@@ -80,7 +80,7 @@ $inputClass = 'w-full rounded-lg border border-[#d3d8cc] bg-white px-4 py-3 text
 
             <div class="mt-6 space-y-2 text-sm">
                 <p><a href="<?= e(url('auth', 'login')) ?>" class="font-medium text-hp-green underline underline-offset-2 hover:text-hp-dark">Sudah punya akun? Masuk</a></p>
-                <p><a href="index.php" class="text-hp-muted hover:text-hp-green">&larr; Kembali ke beranda</a></p>
+                <p><a href="index.php" class="text-hp-muted hover:text-hp-green">Kembali ke beranda</a></p>
             </div>
         </div>
     </main>
