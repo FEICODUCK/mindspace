@@ -42,10 +42,10 @@ abstract class LoginController extends Controller
             $errors[] = 'Username atau password salah, atau akun tidak aktif.';
         }
 
-        $this->formPage(
-            title: $this->heading, fields: $fields, row: ['username' => $data['username']], errors: $errors,
-            action: url($this->page, 'login'), submit: 'Masuk', links: $this->links
-        );
+        $this->renderPage('auth/login', [
+            'title' => $this->heading, 'role' => $this->role, 'errors' => $errors,
+            'username' => $data['username'], 'action' => url($this->page, 'login'), 'links' => $this->links,
+        ]);
     }
 
     // keluar; setelah itu kembali ke beranda (halaman utama)

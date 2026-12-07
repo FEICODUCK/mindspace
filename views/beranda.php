@@ -1,38 +1,63 @@
-<?php /* Beranda tamu MindSpace (HomeController). Gaya: assets/homepage.css */ ?>
+<?php /* Beranda tamu MindSpace (HomeController). Gaya: Tailwind CSS (CDN) saja, tanpa berkas CSS sendiri. */ ?>
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MindSpace - Your Safe Space</title>
     <meta name="description" content="Temukan ruang aman untuk memahami diri dan menjaga kesehatan mental bersama MindSpace.">
+    <link rel="icon" type="image/svg+xml" href="assets/logo/mindspace-icon.svg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="assets/style.css">
-    <link rel="stylesheet" href="assets/homepage.css">
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                // breakpoint disamakan dengan desain awal: HP <= 600px, tablet <= 900px
+                screens: { tablet: '601px', desktop: '901px' },
+                extend: {
+                    colors: {
+                        hp: {
+                            green: '#456B5A',
+                            sage: '#8BAE9A',
+                            cream: '#F7F5EF',
+                            dark: '#263B32',
+                            muted: '#718076',
+                        },
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        jakarta: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        cta: "linear-gradient(rgba(29, 48, 40, .84), rgba(29, 48, 40, .92)), url('https://images.unsplash.com/photo-1780295583321-4d9366071f01?auto=format&fit=crop&w=1600&q=70')",
+                    },
+                },
+            },
+        };
+    </script>
 </head>
-<body class="homepage">
+<body class="font-sans text-hp-dark bg-hp-cream leading-[1.55]">
 
-<header class="hp-navbar">
-    <div class="hp-container hp-nav-inner">
-        <a href="index.php" class="hp-brand">
-            <span class="hp-brand-icon">M</span>
-            MindSpace
+<header class="sticky top-0 z-[99] bg-hp-cream/95 border-b border-hp-green/10">
+    <div class="w-[90%] tablet:w-[88%] max-w-[1160px] mx-auto h-[70px] tablet:h-[82px] flex items-center justify-between">
+        <a href="index.php" class="flex items-center">
+            <img src="assets/logo/mindspace-logo.svg" alt="MindSpace" class="h-9 tablet:h-10 w-auto">
         </a>
 
-        <nav class="hp-nav-links">
-            <a href="#home">Beranda</a>
-            <a href="#about">Tentang</a>
-            <a href="#services">Layanan</a>
-            <a href="#steps">Cara Kerja</a>
+        <nav class="hidden desktop:flex items-center gap-[35px]">
+            <a href="#home" class="text-[13px] text-[#69786E] transition hover:text-hp-green">Beranda</a>
+            <a href="#about" class="text-[13px] text-[#69786E] transition hover:text-hp-green">Tentang</a>
+            <a href="#services" class="text-[13px] text-[#69786E] transition hover:text-hp-green">Layanan</a>
+            <a href="#steps" class="text-[13px] text-[#69786E] transition hover:text-hp-green">Cara Kerja</a>
         </nav>
 
-        <div class="hp-nav-actions">
-            <a href="<?= url('auth', 'login') ?>" class="hp-login">Login</a>
-            <a href="<?= url('auth', 'register') ?>" class="hp-register">Daftar</a>
+        <div class="flex items-center gap-[13px] tablet:gap-[22px] text-[11px] tablet:text-[13px] font-semibold">
+            <a href="<?= url('auth', 'login') ?>" class="text-hp-green">Login</a>
+            <a href="<?= url('auth', 'register') ?>" class="bg-hp-green text-white py-[10px] px-[15px] tablet:py-3 tablet:px-[23px] rounded-lg transition hover:bg-hp-dark">Daftar</a>
         </div>
     </div>
 </header>
@@ -40,38 +65,38 @@
 <main>
 
     <!-- HERO -->
-    <section class="hp-hero" id="home">
-        <div class="hp-container hp-hero-grid">
-            <div class="hp-hero-content">
-                <h1>
+    <section class="pt-[55px] tablet:pt-[75px] pb-[35px] overflow-hidden" id="home">
+        <div class="w-[90%] tablet:w-[88%] max-w-[1160px] mx-auto grid grid-cols-1 desktop:grid-cols-[1.05fr_.95fr] items-center gap-[45px] min-h-[420px]">
+            <div>
+                <h1 class="font-jakarta text-[43px] tablet:text-[clamp(42px,5vw,64px)] font-extrabold leading-[1.19] tracking-[-2.5px] mt-[25px] mb-5">
                     Find Your Space,
-                    <span>Find Your Peace.</span>
+                    <span class="block text-hp-green">Find Your Peace.</span>
                 </h1>
 
-                <p>
+                <p class="text-hp-muted max-w-[490px] leading-[1.9] text-sm">
                     Setiap perasaan layak didengar. MindSpace hadir
                     sebagai ruang aman bagi mahasiswa untuk mengenali
                     diri, mendapatkan dukungan, dan menjaga kesehatan mental.
                 </p>
 
-                <div class="hp-hero-buttons">
-                    <a href="<?= url('auth', 'register') ?>" class="hp-btn-primary">
+                <div class="flex flex-wrap gap-[13px] mt-[30px]">
+                    <a href="<?= url('auth', 'register') ?>" class="inline-flex items-center justify-center gap-[18px] py-[15px] px-[22px] rounded-lg text-[13px] font-semibold transition bg-hp-green text-white hover:bg-hp-dark">
                         Mulai Sekarang
                         <span>→</span>
                     </a>
 
-                    <a href="#about" class="hp-btn-outline">
+                    <a href="#about" class="inline-flex items-center justify-center gap-[18px] py-[15px] px-[22px] rounded-lg text-[13px] font-semibold transition border border-[#C5D1C8] text-hp-green hover:bg-[#E8EEE8]">
                         Kenali MindSpace
                     </a>
                 </div>
             </div>
 
-            <div class="hp-hero-visual">
-                <div class="hp-blob hp-blob-one"></div>
-                <div class="hp-blob hp-blob-two"></div>
+            <div class="relative flex items-center justify-center min-h-[330px] tablet:min-h-[380px] desktop:min-h-[420px]">
+                <div class="absolute rounded-full bg-[#E0EAE1] w-[280px] h-[280px] tablet:w-[350px] tablet:h-[350px]"></div>
+                <div class="absolute rounded-full bg-[#BDD0C2] opacity-60 w-[210px] h-[210px] tablet:w-[260px] tablet:h-[260px]"></div>
 
-                <div class="hp-illustration">
-                    <svg viewBox="0 0 450 430" xmlns="http://www.w3.org/2000/svg">
+                <div class="relative z-[2] w-full max-w-[440px]">
+                    <svg class="w-full h-auto" viewBox="0 0 450 430" xmlns="http://www.w3.org/2000/svg">
                         <circle cx="225" cy="210" r="155" fill="#DCE8DF"/>
                         <circle cx="225" cy="210" r="115" fill="#8BAE9A" opacity=".4"/>
 
@@ -91,25 +116,27 @@
                     </svg>
                 </div>
 
-                <div class="hp-floating-note">
-                    <span class="hp-note-icon">♡</span>
+                <div class="absolute z-[3] bottom-[25px] tablet:bottom-[55px] right-0 flex items-center gap-3 py-[15px] px-5 bg-white rounded-xl shadow-[0_12px_35px_rgba(38,59,50,.12)]">
+                    <span class="text-[26px] text-hp-green">♡</span>
                     <div>
-                        <strong>You matter.</strong>
-                        <small>Your feelings are valid.</small>
+                        <strong class="block text-xs">You matter.</strong>
+                        <small class="block text-[10px] text-hp-muted mt-[5px]">Your feelings are valid.</small>
                     </div>
                 </div>
 
-                <div class="hp-floating-tag">
+                <div class="absolute z-[3] top-[10px] tablet:top-10 left-0 bg-white text-hp-green py-3 px-[17px] rounded-[30px] text-[10px] shadow-[0_8px_25px_rgba(38,59,50,.08)]">
                     <span>✦</span> Take a moment for yourself
                 </div>
 
                 <!-- Foto: Unsplash -->
-                <figure class="hp-photo hp-photo-leaf">
-                    <img src="https://images.unsplash.com/photo-1780295583321-4d9366071f01?auto=format&fit=crop&w=300&h=300&q=70"
+                <figure class="absolute z-[3] m-0 overflow-hidden bg-[#CFE0D3] border-4 border-white shadow-[0_12px_35px_rgba(38,59,50,.15)] top-1 tablet:top-2 right-[14px] w-[84px] h-[84px] tablet:w-[118px] tablet:h-[118px] rounded-full">
+                    <img class="block w-full h-full object-cover"
+                         src="https://images.unsplash.com/photo-1780295583321-4d9366071f01?auto=format&fit=crop&w=300&h=300&q=70"
                          alt="Daun hijau yang disinari cahaya matahari" width="150" height="150">
                 </figure>
-                <figure class="hp-photo hp-photo-journal">
-                    <img src="https://images.unsplash.com/photo-1643148636637-58b3eb95cdad?auto=format&fit=crop&w=420&h=300&q=70"
+                <figure class="absolute z-[3] m-0 overflow-hidden bg-[#CFE0D3] border-4 border-white shadow-[0_12px_35px_rgba(38,59,50,.15)] bottom-[6px] left-0 tablet:left-2 w-[110px] h-20 tablet:w-[170px] tablet:h-[120px] rounded-2xl">
+                    <img class="block w-full h-full object-cover"
+                         src="https://images.unsplash.com/photo-1643148636637-58b3eb95cdad?auto=format&fit=crop&w=420&h=300&q=70"
                          alt="Buku jurnal dan secangkir kopi di atas meja" width="210" height="150">
                 </figure>
             </div>
@@ -118,46 +145,44 @@
     </section>
 
     <!-- ABOUT -->
-    <section class="hp-about hp-section" id="about">
-        <div class="hp-container hp-about-grid">
+    <section class="bg-white py-[70px] tablet:py-[100px]" id="about">
+        <div class="w-[90%] tablet:w-[88%] max-w-[1160px] mx-auto grid grid-cols-1 desktop:grid-cols-[.95fr_1.05fr] gap-[45px] desktop:gap-[95px] items-center">
 
-            <div class="hp-about-visual">
-                <img class="hp-about-photo" src="https://images.unsplash.com/photo-1757743066530-e06e9757468a?auto=format&fit=crop&w=900&h=840&q=70"
+            <div class="relative min-h-[420px] bg-[#EAF0EA] rounded-[20px] grid place-items-center overflow-hidden after:content-[''] after:absolute after:inset-0 after:bg-[linear-gradient(180deg,rgba(38,59,50,0)_45%,rgba(38,59,50,.4))]">
+                <img class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1757743066530-e06e9757468a?auto=format&fit=crop&w=900&h=840&q=70"
                      alt="Tanaman sukulen hijau dalam cahaya lembut" width="450" height="420" loading="lazy">
 
-                <div class="hp-about-card">
-                    <span class="hp-about-symbol">M</span>
-                    <h3>MindSpace</h3>
-                    <p>A little space for a better you.</p>
-                    <div class="hp-about-line"></div>
-                    <small>MENTAL WELL-BEING SUPPORT</small>
+                <div class="relative z-[2] w-[245px] bg-white rounded-[17px] text-center py-8 px-5 shadow-[0_15px_35px_rgba(38,59,50,.09)]">
+                    <img src="assets/logo/mindspace-icon.svg" alt="Logo MindSpace" class="w-[60px] h-[60px] mx-auto">
+                    <h3 class="mt-[17px] font-jakarta font-bold text-[18.72px]">MindSpace</h3>
+                    <p class="text-[11px] text-hp-muted mt-[7px]">A little space for a better you.</p>
+                    <div class="h-px bg-[#E7ECE7] my-5"></div>
+                    <small class="text-hp-green text-[8px] tracking-[1.5px] font-bold">MENTAL WELL-BEING SUPPORT</small>
                 </div>
 
-                <span class="hp-about-decoration">✳</span>
+                <span class="absolute z-[2] top-[35px] right-[35px] text-white text-[35px]">✳</span>
             </div>
 
-            <div class="hp-about-content">
-                <span class="hp-section-label">GET TO KNOW US</span>
-
-                <h2>
+            <div>
+                <h2 class="font-jakarta font-bold text-[30px] tablet:text-[37px] leading-[1.3] tracking-[-1px] my-[19px]">
                     Your Mind Deserves
-                    <span>Care Too.</span>
+                    <span class="text-hp-green">Care Too.</span>
                 </h2>
 
-                <p>
+                <p class="text-hp-muted text-[13px] leading-[2] mb-[15px]">
                     MindSpace merupakan sistem informasi manajemen
                     konseling kesehatan mental kampus yang dirancang
                     untuk mempermudah mahasiswa mengakses layanan konseling.
                 </p>
 
-                <p>
+                <p class="text-hp-muted text-[13px] leading-[2] mb-[15px]">
                     Mulai dari mengenali kondisi diri melalui asesmen,
                     memilih layanan Reguler atau Premium, hingga membuat janji
                     pertemuan daring maupun luring dengan konselor.
                     Semua dapat dilakukan dalam satu platform.
                 </p>
 
-                <a href="#services" class="hp-text-link">
+                <a href="#services" class="inline-flex items-center gap-3 text-hp-green text-xs font-bold mt-[15px]">
                     Lihat Layanan Kami <span>→</span>
                 </a>
             </div>
@@ -166,60 +191,59 @@
     </section>
 
     <!-- SERVICES -->
-    <section class="hp-services hp-section" id="services">
-        <div class="hp-container">
+    <section class="bg-hp-cream py-[70px] tablet:py-[100px]" id="services">
+        <div class="w-[90%] tablet:w-[88%] max-w-[1160px] mx-auto">
 
-            <div class="hp-section-heading">
-                <span class="hp-section-label">WHAT WE OFFER</span>
-                <h2>Pilih Layanan yang Sesuai.</h2>
-                <p>
+            <div class="text-center mb-[50px]">
+                <h2 class="font-jakarta font-bold text-[30px] tablet:text-[37px] leading-[1.3] tracking-[-1px] my-[19px]">Pilih Layanan yang Sesuai.</h2>
+                <p class="text-hp-muted text-[13px] leading-[1.8]">
                     MindSpace menyediakan dua jenis layanan, Reguler dan Premium.
                     Keduanya dapat dijalani secara daring maupun luring.
                 </p>
             </div>
 
-            <div class="hp-service-grid hp-service-grid-two">
+            <div class="grid grid-cols-1 desktop:grid-cols-2 gap-[22px] max-w-[820px] mx-auto">
 
-                <article class="hp-service-card">
-                    <div class="hp-service-icon">♡</div>
-                    <span class="hp-service-number">01</span>
-                    <h3>Layanan Reguler</h3>
-                    <p>
+                <article class="relative bg-white p-[30px] border border-[#E9ECE6] rounded-[15px] transition duration-[250ms] hover:-translate-y-1.5 hover:shadow-[0_15px_35px_rgba(38,59,50,.08)]">
+                    <div class="w-[53px] h-[53px] grid place-items-center bg-[#EAF0EA] text-hp-green rounded-[14px] text-2xl">♡</div>
+                    <span class="absolute right-[30px] top-[35px] font-jakarta text-xs text-[#A8B8AC] font-bold">01</span>
+                    <h3 class="font-jakarta font-bold text-[17px] mt-[25px] mb-3">Layanan Reguler</h3>
+                    <p class="text-hp-muted text-xs leading-[1.9]">
                         Layanan konseling dasar untuk berbagi cerita dan berdiskusi
                         bersama konselor kampus mengenai hal yang sedang kamu hadapi.
                     </p>
-                    <div class="hp-service-modes">
-                        <span class="hp-mode">Daring</span>
-                        <span class="hp-mode">Luring</span>
+                    <div class="flex gap-2 mt-[18px]">
+                        <span class="bg-[#EAF0EA] text-hp-green text-[11px] font-bold py-[5px] px-3 rounded-full">Daring</span>
+                        <span class="bg-[#EAF0EA] text-hp-green text-[11px] font-bold py-[5px] px-3 rounded-full">Luring</span>
                     </div>
-                    <a href="<?= url('auth', 'login') ?>">Pilih Layanan Reguler →</a>
+                    <a href="<?= url('auth', 'login') ?>" class="inline-block text-hp-green text-[11px] font-bold mt-5">Pilih Layanan Reguler →</a>
                 </article>
 
-                <article class="hp-service-card hp-service-featured">
-                    <div class="hp-service-icon">✧</div>
-                    <span class="hp-service-number">02</span>
-                    <h3>Layanan Premium</h3>
-                    <p>
+                <article class="relative bg-white p-[30px] border border-hp-sage rounded-[15px] shadow-[0_15px_35px_rgba(38,59,50,.08)] transition duration-[250ms] hover:-translate-y-1.5">
+                    <div class="w-[53px] h-[53px] grid place-items-center bg-[#EAF0EA] text-hp-green rounded-[14px] text-2xl">✧</div>
+                    <span class="absolute right-[30px] top-[35px] font-jakarta text-xs text-[#A8B8AC] font-bold">02</span>
+                    <h3 class="font-jakarta font-bold text-[17px] mt-[25px] mb-3">Layanan Premium</h3>
+                    <p class="text-hp-muted text-xs leading-[1.9]">
                         Layanan konseling dengan pendampingan yang lebih intensif
                         dan personal bagi kamu yang membutuhkan dukungan lebih mendalam.
                     </p>
-                    <div class="hp-service-modes">
-                        <span class="hp-mode">Daring</span>
-                        <span class="hp-mode">Luring</span>
+                    <div class="flex gap-2 mt-[18px]">
+                        <span class="bg-[#EAF0EA] text-hp-green text-[11px] font-bold py-[5px] px-3 rounded-full">Daring</span>
+                        <span class="bg-[#EAF0EA] text-hp-green text-[11px] font-bold py-[5px] px-3 rounded-full">Luring</span>
                     </div>
-                    <a href="<?= url('auth', 'login') ?>">Pilih Layanan Premium →</a>
+                    <a href="<?= url('auth', 'login') ?>" class="inline-block text-hp-green text-[11px] font-bold mt-5">Pilih Layanan Premium →</a>
                 </article>
 
             </div>
 
-            <div class="hp-mode-info">
-                <div>
-                    <strong>Pertemuan Daring</strong>
-                    <small>Konseling secara online, dari mana saja kamu merasa nyaman.</small>
+            <div class="grid grid-cols-1 desktop:grid-cols-2 gap-[22px] max-w-[820px] mt-7 mx-auto">
+                <div class="bg-white border border-dashed border-hp-sage rounded-[15px] py-5 px-6">
+                    <strong class="block font-jakarta text-sm text-hp-dark mb-[6px]">Pertemuan Daring</strong>
+                    <small class="text-hp-muted text-xs leading-[1.8]">Konseling secara online, dari mana saja kamu merasa nyaman.</small>
                 </div>
-                <div>
-                    <strong>Pertemuan Luring</strong>
-                    <small>Konseling tatap muka langsung bersama konselor di kampus.</small>
+                <div class="bg-white border border-dashed border-hp-sage rounded-[15px] py-5 px-6">
+                    <strong class="block font-jakarta text-sm text-hp-dark mb-[6px]">Pertemuan Luring</strong>
+                    <small class="text-hp-muted text-xs leading-[1.8]">Konseling tatap muka langsung bersama konselor di kampus.</small>
                 </div>
             </div>
 
@@ -227,45 +251,44 @@
     </section>
 
     <!-- STEPS -->
-    <section class="hp-steps hp-section" id="steps">
-        <div class="hp-container">
+    <section class="bg-white py-[70px] tablet:py-[100px]" id="steps">
+        <div class="w-[90%] tablet:w-[88%] max-w-[1160px] mx-auto">
 
-            <div class="hp-section-heading">
-                <span class="hp-section-label">GETTING STARTED</span>
-                <h2>Three Steps to Begin.</h2>
-                <p>
-                    Memulai perjalanan memahami diri bisa dimulai
+            <div class="text-center mb-[50px]">
+                <h2 class="font-jakarta font-bold text-[30px] tablet:text-[37px] leading-[1.3] tracking-[-1px] my-[19px]">Tiga Langkah untuk Memulai</h2>
+                <p class="text-hp-muted text-[13px] leading-[1.8]">
+                    Perjalanan memahami diri bisa dimulai
                     dari langkah sederhana.
                 </p>
             </div>
 
-            <div class="hp-step-grid">
+            <div class="grid grid-cols-1 tablet:grid-cols-3 gap-[35px]">
 
-                <div class="hp-step">
-                    <span class="hp-step-number">01</span>
-                    <div class="hp-step-line"></div>
-                    <h3>Create Your Account</h3>
-                    <p>
+                <div class="relative">
+                    <span class="font-jakarta text-[42px] font-extrabold text-hp-sage">01</span>
+                    <div class="h-[2px] w-full bg-[#E3EBE4] my-5"></div>
+                    <h3 class="font-jakarta font-bold text-base mb-3">Create Your Account</h3>
+                    <p class="text-xs leading-[1.9] text-hp-muted">
                         Daftarkan akun mahasiswa menggunakan
                         informasi akademikmu.
                     </p>
                 </div>
 
-                <div class="hp-step">
-                    <span class="hp-step-number">02</span>
-                    <div class="hp-step-line"></div>
-                    <h3>Know Yourself</h3>
-                    <p>
+                <div class="relative">
+                    <span class="font-jakarta text-[42px] font-extrabold text-hp-sage">02</span>
+                    <div class="h-[2px] w-full bg-[#E3EBE4] my-5"></div>
+                    <h3 class="font-jakarta font-bold text-base mb-3">Know Yourself</h3>
+                    <p class="text-xs leading-[1.9] text-hp-muted">
                         Isi asesmen untuk mengenali kebutuhan
                         dan kondisi dirimu.
                     </p>
                 </div>
 
-                <div class="hp-step">
-                    <span class="hp-step-number">03</span>
-                    <div class="hp-step-line"></div>
-                    <h3>Meet Your Counselor</h3>
-                    <p>
+                <div class="relative">
+                    <span class="font-jakarta text-[42px] font-extrabold text-hp-sage">03</span>
+                    <div class="h-[2px] w-full bg-[#E3EBE4] my-5"></div>
+                    <h3 class="font-jakarta font-bold text-base mb-3">Meet Your Counselor</h3>
+                    <p class="text-xs leading-[1.9] text-hp-muted">
                         Pilih layanan Reguler atau Premium, lalu buat janji
                         daring atau luring dengan konselor.
                     </p>
@@ -276,19 +299,19 @@
     </section>
 
     <!-- CTA -->
-    <section class="hp-cta">
-        <div class="hp-container hp-cta-inner">
-            <span class="hp-section-label">A SPACE FOR YOU</span>
-            <h2>
+    <section class="bg-cta bg-hp-dark bg-center bg-cover bg-no-repeat py-[85px] text-center">
+        <div class="w-[90%] tablet:w-[88%] max-w-[750px] mx-auto">
+            <span class="inline-flex items-center gap-[9px] text-[11px] font-bold tracking-[1.8px] text-hp-sage">A SPACE FOR YOU</span>
+            <h2 class="font-jakarta font-bold text-[clamp(30px,4vw,44px)] leading-[1.3] text-white my-5">
                 You Don't Have to
                 Figure It All Out Alone.
             </h2>
-            <p>
+            <p class="text-[13px] leading-[1.9] text-[#C5D2C8] mb-7">
                 Tidak apa-apa untuk memulai secara perlahan.
                 Berikan dirimu kesempatan untuk didengar.
             </p>
-            <a href="<?= url('auth', 'register') ?>" class="hp-btn-light">
-                Start Your Journey <span>→</span>
+            <a href="<?= url('auth', 'register') ?>" class="inline-flex items-center gap-[15px] bg-hp-cream text-hp-dark py-[15px] px-6 rounded-lg text-xs font-bold">
+                Ayo Mulai
             </a>
         </div>
     </section>
@@ -296,42 +319,36 @@
 </main>
 
 <!-- FOOTER -->
-<footer class="hp-footer">
-    <div class="hp-container hp-footer-main">
+<footer class="bg-[#1D3028] text-white pt-[55px]">
+    <div class="w-[90%] tablet:w-[88%] max-w-[1160px] mx-auto grid grid-cols-2 tablet:grid-cols-[2fr_1fr_1fr] gap-[35px] tablet:gap-[50px] pb-[45px]">
 
-        <div class="hp-footer-brand">
-            <a href="index.php" class="hp-brand hp-footer-logo">
-                <span class="hp-brand-icon">M</span>
-                MindSpace
+        <div class="col-span-2 tablet:col-span-1">
+            <a href="index.php" class="inline-flex items-center">
+                <img src="assets/logo/mindspace-logo-dark.svg" alt="MindSpace" class="h-10 w-auto">
             </a>
-            <p>
+            <p class="max-w-[270px] text-[#B9C9BE] text-[11px] leading-[1.9] mt-[18px]">
                 A safe space to understand yourself
                 and take care of your mental well-being.
             </p>
         </div>
 
-        <div class="hp-footer-links">
-            <h4>Explore</h4>
-            <a href="#home">Beranda</a>
-            <a href="#about">Tentang</a>
-            <a href="#services">Layanan</a>
+        <div class="flex flex-col gap-[15px]">
+            <h4 class="font-jakarta font-bold text-[13px] mb-[5px]">Explore</h4>
+            <a href="#home" class="text-[#B9C9BE] text-[11px]">Beranda</a>
+            <a href="#about" class="text-[#B9C9BE] text-[11px]">Tentang</a>
+            <a href="#services" class="text-[#B9C9BE] text-[11px]">Layanan</a>
         </div>
 
-        <div class="hp-footer-links">
-            <h4>Account</h4>
-            <a href="<?= url('auth', 'login') ?>">Login</a>
-            <a href="<?= url('auth', 'register') ?>">Daftar</a>
+        <div class="flex flex-col gap-[15px]">
+            <h4 class="font-jakarta font-bold text-[13px] mb-[5px]">Account</h4>
+            <a href="<?= url('auth', 'login') ?>" class="text-[#B9C9BE] text-[11px]">Login</a>
+            <a href="<?= url('auth', 'register') ?>" class="text-[#B9C9BE] text-[11px]">Daftar</a>
         </div>
 
     </div>
 
-    <div class="hp-container hp-footer-bottom">
-        <span>© <?= date('Y') ?> MindSpace. All rights reserved.</span>
-        <span>Made with care ♡</span>
-        <span class="hp-credit">
-            Foto oleh Uran Wang, Priscilla Du Preez, dan Christian Lue di
-            <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>
-        </span>
+    <div class="w-[90%] tablet:w-[88%] max-w-[1160px] mx-auto flex flex-col tablet:flex-row tablet:justify-between gap-[10px] py-5 border-t border-[#40564A] text-[#B9C9BE] text-[10px]">
+        <span>&copy; <?= date('Y') ?> MindSpace. All rights reserved.</span>
     </div>
 </footer>
 

@@ -3,7 +3,7 @@
 #   /konselor -> masuk konselor       /admin  -> masuk admin
 RewriteEngine On
 
-# tanpa garis miring di akhir, supaya tautan relatif (assets/style.css) tetap benar
+# tanpa garis miring di akhir, supaya tautan relatif (assets/logo/...) tetap benar
 RewriteCond %{REQUEST_URI} ^(.*)/$
 RewriteRule ^(login|daftar|konselor|admin)/$ %1 [R=301,L]
 

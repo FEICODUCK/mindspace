@@ -37,10 +37,9 @@ class AuthController extends LoginController
             }
         }
 
-        $this->formPage(
-            title: 'Daftar Mahasiswa', fields: $fields, row: $data, errors: $errors,
-            action: url('auth', 'register'), submit: 'Daftar',
-            links: ['Sudah punya akun? Masuk' => url('auth', 'login')]
-        );
+        $this->renderPage('auth/register', [
+            'title' => 'Daftar Mahasiswa', 'fields' => $fields, 'row' => $data, 'errors' => $errors,
+            'action' => url('auth', 'register'),
+        ]);
     }
 }

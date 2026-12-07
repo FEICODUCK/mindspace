@@ -82,19 +82,30 @@ abstract class Controller
         $include(BASE_PATH . '/views/includes/footer.php', $data);
     }
 
-    // halaman tabel generik; $actionsFor menerima satu baris dan mengembalikan daftar tombol (lihat link()/button())
+    // halaman penuh yang berdiri sendiri (punya <html> sendiri), mis. views/auth/login.php;
+    // tidak memakai header/footer aplikasi
+    protected function renderPage(string $view, array $data = []): void
+    {
+        $include = static function (string $file, array $vars): void {
+            extract($vars);
+            include $file;
+        };
+        $include(BASE_PATH . "/views/$view.php", $data);
+    }
+
+    // halaman tabel generik (views/includes/tabel.php); $actionsFor menerima satu baris dan mengembalikan daftar tombol (lihat link()/button())
     protected function listPage(string $title, array $rows, array $columns, ?callable $actionsFor = null,
                                 array $links = [], ?string $createUrl = null): void
     {
         $actions = $actionsFor ? array_map($actionsFor, $rows) : [];
-        $this->render('includes/crud_index', compact('title', 'rows', 'columns', 'actions', 'links', 'createUrl'));
+        $this->render('includes/tabel', compact('title', 'rows', 'columns', 'actions', 'links', 'createUrl'));
     }
 
-    // halaman form generik yang dibangun dari definisi $fields
+    // halaman form generik (views/includes/form.php) yang dibangun dari definisi $fields
     protected function formPage(string $title, array $fields, array $row, array $errors, string $action,
                                 ?string $cancelUrl = null, bool $creating = true, string $submit = 'Simpan', array $links = []): void
     {
-        $this->render('includes/crud_form', compact('title', 'fields', 'row', 'errors', 'action', 'cancelUrl', 'creating', 'submit', 'links'));
+        $this->render('includes/form', compact('title', 'fields', 'row', 'errors', 'action', 'cancelUrl', 'creating', 'submit', 'links'));
     }
 
     protected function link(string $label, string $url, string $color = 'brand'): array

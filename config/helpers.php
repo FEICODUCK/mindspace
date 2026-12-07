@@ -45,7 +45,7 @@ function icon(string $name): string
     if (!isset($cache[$name])) {
         $file = BASE_PATH . "/assets/icons/$name.svg";
         $svg = is_file($file) ? trim(file_get_contents($file)) : '';
-        $cache[$name] = $svg ? str_replace('<svg ', '<svg class="icon" aria-hidden="true" focusable="false" ', $svg) : '';
+        $cache[$name] = $svg ? str_replace('<svg ', '<svg class="h-[1.1em] w-[1.1em] shrink-0" aria-hidden="true" focusable="false" ', $svg) : '';
     }
     return $cache[$name];
 }
@@ -107,7 +107,23 @@ function option_map(array $options): array
     return $options === array_values($options) ? array_combine($options, $options) : $options;
 }
 
-// label status berwarna (warna didefinisikan di assets/style.css)
+// kelas Tailwind untuk tombol: btn('red'), btn('ghost', true) untuk ukuran kecil
+function btn(string $color = 'brand', bool $small = false): string
+{
+    $variants = [
+        'brand' => 'bg-brand text-white', 'primary' => 'bg-brand text-white',
+        'green' => 'bg-ok text-white', 'amber' => 'bg-warn text-white', 'red' => 'bg-bad text-white',
+        'gray' => 'bg-neutral text-white', 'accent' => 'bg-accent text-white',
+        'secondary' => 'bg-accent text-brand-dark',
+        'ghost' => 'bg-transparent text-brand border border-line-strong hover:bg-paper',
+        'topbar' => 'bg-transparent text-paper border border-paper/10 hover:bg-brand',
+    ];
+    $solid = !in_array($color, ['ghost', 'topbar'], true) ? ' hover:brightness-90' : '';
+    $size = $small ? 'px-[.65rem] py-1 text-[.8rem]' : 'px-[.9rem] py-[.4rem] text-sm';
+    return "inline-flex items-center gap-[.4rem] rounded font-ui font-medium cursor-pointer $size " . ($variants[$color] ?? $variants['brand']) . $solid;
+}
+
+// label status berwarna (kelas Tailwind)
 function badge(string $value): string
 {
     $colors = [
@@ -116,7 +132,13 @@ function badge(string $value): string
         'menunggu' => 'amber', 'dipesan' => 'purple',
         'ditolak' => 'red', 'dibatalkan' => 'red',
     ];
-    return '<span class="badge badge-' . ($colors[$value] ?? 'gray') . '">' . e($value) . '</span>';
+    $styles = [
+        'green' => 'bg-[#e4f5ec] text-[#276749]', 'blue' => 'bg-[#e3effa] text-[#2b6cb0]',
+        'amber' => 'bg-[#fdf3de] text-[#975a16]', 'purple' => 'bg-[#ece9f9] text-[#5a4fa0]',
+        'red' => 'bg-[#fdeceb] text-[#9b2c2c]', 'gray' => 'bg-[#edf1f2] text-[#4a5a63]',
+    ];
+    $style = $styles[$colors[$value] ?? 'gray'];
+    return '<span class="inline-block rounded px-[.6rem] py-[.15rem] text-xs font-medium ' . $style . '">' . e($value) . '</span>';
 }
 
 // menentukan menu sidebar yang aktif berdasarkan halaman dan aksi saat ini
