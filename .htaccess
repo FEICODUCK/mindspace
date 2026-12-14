@@ -1,0 +1,10 @@
+# Alamat pendek (opsional, butuh mod_rewrite; sudah aktif di XAMPP).
+# Aplikasi tetap berjalan tanpa berkas ini lewat login.php, daftar.php, dst.
+#   /login    -> masuk mahasiswa      /daftar -> daftar mahasiswa
+#   /konselor -> masuk konselor       /admin  -> masuk admin
+RewriteEngine On
+
+RewriteRule ^login$    login.php?sebagai=mahasiswa [L,QSA]
+RewriteRule ^daftar$   daftar.php                  [L,QSA]
+RewriteRule ^konselor$ login.php?sebagai=konselor  [L,QSA]
+RewriteRule ^admin$    login.php?sebagai=admin     [L,QSA]

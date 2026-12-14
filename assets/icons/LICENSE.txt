@@ -1,0 +1,1 @@
+Ikon dari Iconify, set Lucide (https://lucide.dev), lisensi ISC. Paket: @iconify-json/lucide.
