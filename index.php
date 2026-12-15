@@ -1,5 +1,5 @@
 <?php
-// index.php : beranda untuk tamu. Pengguna yang sudah login langsung diarahkan ke dashboard-nya.
+// Pengguna yang sudah login langsung diarahkan ke dashboard-nya.
 session_start();
 if (isset($_SESSION['peran'])) {
     header('Location: ' . $_SESSION['peran'] . '/dashboard.php');

@@ -1,6 +1,4 @@
 <?php
-// daftar.php : pendaftaran mandiri khusus mahasiswa.
-// Dua tabel terisi sekaligus: Pengguna (akun + password) lalu Mahasiswa (data akademik).
 include 'koneksi.php';
 
 if (isset($_SESSION['peran'])) {
@@ -24,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!ctype_digit($form['angkatan']) || $form['angkatan'] < 2000 || $form['angkatan'] > date('Y') + 1) $error[] = 'Angkatan tidak valid.';
     if (strlen($password) < 6) $error[] = 'Password minimal 6 karakter.';
 
-    // simpan: kalau salah satu INSERT gagal, keduanya dibatalkan (transaksi)
+    // simpan: kalau salah satu INSERT gagal, keduanya dibatalkan
     if (!$error) {
         $hash = password_hash($password, PASSWORD_DEFAULT);
         mysqli_begin_transaction($koneksi);

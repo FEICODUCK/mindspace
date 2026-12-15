@@ -1,11 +1,6 @@
 <?php
-// login.php : halaman masuk untuk tiga peran. Peran dipilih lewat alamat: login.php?sebagai=mahasiswa|konselor|admin
-//   mahasiswa -> NIM            + password (Pengguna.password_hash)
-//   konselor  -> nomor izin praktik + password (Pengguna.password_hash)
-//   admin     -> username_admin + password (Admin.password_admin)
 include 'koneksi.php';
 
-// sudah login -> langsung ke dashboard
 if (isset($_SESSION['peran'])) {
     header('Location: ' . $_SESSION['peran'] . '/dashboard.php');
     exit;
@@ -30,8 +25,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $identitas = trim($_POST['identitas'] ?? '');
     $password  = $_POST['password'] ?? '';
 
-    // Tiap peran dicari di tabelnya sendiri. Hasilnya diberi nama kolom yang sama:
-    // id_profil (id_mahasiswa / id_konselor / id_admin), nama (yang tampil di header), hash (password).
     if ($sebagai === 'mahasiswa') {
         $sql = "SELECT m.id_mahasiswa AS id_profil, m.nim AS nama, p.id_akun, p.password_hash AS hash
                 FROM Mahasiswa m
